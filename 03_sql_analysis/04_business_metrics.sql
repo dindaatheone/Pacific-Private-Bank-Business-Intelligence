@@ -78,28 +78,40 @@ FROM deciled;
 -- Significance: detectable before formal exit occurs
 -- ============================================================
 
+-- Last inflow is a transaction-level fact and AUM is a portfolio-level
+-- fact, so they are computed separately and then joined. Summing p.aum_usd
+-- in the same query as the transaction join would repeat each portfolio's
+-- AUM once per inflow.
+WITH last_inflow AS (
+    SELECT
+        p.client_id,
+        MAX(t.transaction_date)                         AS last_inflow_date
+    FROM portfolios p
+    JOIN transactions t   ON p.portfolio_id = t.portfolio_id
+    WHERE t.transaction_type = 'Inflow'
+    GROUP BY p.client_id
+),
+client_aum AS (
+    SELECT
+        client_id,
+        SUM(aum_usd)                                    AS current_aum_usd
+    FROM portfolios
+    GROUP BY client_id
+)
 SELECT
     c.client_id,
     c.full_name,
     c.client_tier,
     c.jurisdiction,
     c.assigned_rm,
-    MAX(t.transaction_date)                             AS last_inflow_date,
-    CURRENT_DATE - MAX(t.transaction_date)             AS days_since_inflow,
-    SUM(p.aum_usd)                                     AS current_aum_usd
+    li.last_inflow_date,
+    CURRENT_DATE - li.last_inflow_date                 AS days_since_inflow,
+    a.current_aum_usd
 FROM clients c
-JOIN portfolios p     ON c.client_id    = p.client_id
-JOIN transactions t   ON p.portfolio_id = t.portfolio_id
-WHERE
-    t.transaction_type  = 'Inflow'
-    AND c.is_active     = TRUE
-GROUP BY
-    c.client_id,
-    c.full_name,
-    c.client_tier,
-    c.jurisdiction,
-    c.assigned_rm
-HAVING CURRENT_DATE - MAX(t.transaction_date) > 180
+JOIN last_inflow li   ON c.client_id = li.client_id
+JOIN client_aum a     ON c.client_id = a.client_id
+WHERE c.is_active = TRUE
+    AND CURRENT_DATE - li.last_inflow_date > 180
 ORDER BY days_since_inflow DESC;
 
 

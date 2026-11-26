@@ -156,19 +156,26 @@ cp  = clients.merge(portfolios, on='client_id')
 cpt = cp.merge(transactions, on=['client_id', 'portfolio_id'])
 
 # Client financial footprint
-footprint = (cpt.groupby(
-    ['client_id', 'full_name', 'client_tier', 'jurisdiction', 'assigned_rm']
-).agg(
-    total_aum_usd=('aum_usd', 'sum'),
-    transaction_count=('transaction_id', 'count'),
-    total_inflows_usd=('amount_usd', lambda x:
-        x[cpt.loc[x.index, 'transaction_type'] == 'Inflow'].sum()),
-    total_outflows_usd=('amount_usd', lambda x:
-        abs(x[cpt.loc[x.index, 'transaction_type'] == 'Outflow'].sum())),
-    total_fees_usd=('fee_amount_usd', lambda x:
-        x[cpt.loc[x.index, 'transaction_type'] == 'Fee'].sum()),
-).round(2).reset_index()
-.sort_values('total_aum_usd', ascending=False))
+# AUM is a portfolio-level measure and flows are transaction-level, so each
+# is aggregated at its own grain first. Summing aum_usd after the transaction
+# join would repeat every portfolio's AUM once per transaction.
+client_aum = (cp.groupby(['client_id', 'full_name', 'client_tier',
+                          'jurisdiction', 'assigned_rm'])
+              .agg(total_aum_usd=('aum_usd', 'sum'))
+              .reset_index())
+client_flows = (cpt.groupby('client_id')
+                .agg(
+                    transaction_count=('transaction_id', 'count'),
+                    total_inflows_usd=('amount_usd', lambda x:
+                        x[cpt.loc[x.index, 'transaction_type'] == 'Inflow'].sum()),
+                    total_outflows_usd=('amount_usd', lambda x:
+                        abs(x[cpt.loc[x.index, 'transaction_type'] == 'Outflow'].sum())),
+                    total_fees_usd=('fee_amount_usd', lambda x:
+                        x[cpt.loc[x.index, 'transaction_type'] == 'Fee'].sum()),
+                ).reset_index())
+footprint = (client_aum.merge(client_flows, on='client_id')
+             .round(2)
+             .sort_values('total_aum_usd', ascending=False))
 save(footprint, "02_joins_and_aggregations", "client_footprint.csv")
 
 # RM productivity
@@ -185,14 +192,14 @@ rm_prod['aum_per_client'] = (rm_prod['total_aum_usd'] /
 save(rm_prod, "02_joins_and_aggregations", "rm_productivity.csv")
 
 # Corridor flow analysis
-corridor = (cpt.groupby('jurisdiction')
+# AUM and flows come from the per-client footprint above (one row per
+# client), so neither is multiplied by the number of transactions.
+corridor = (footprint.groupby('jurisdiction')
             .agg(
                 client_count=('client_id', 'nunique'),
-                total_aum_usd=('aum_usd', 'sum'),
-                total_inflows=('amount_usd', lambda x:
-                    x[cpt.loc[x.index, 'transaction_type'] == 'Inflow'].sum()),
-                total_outflows=('amount_usd', lambda x:
-                    abs(x[cpt.loc[x.index, 'transaction_type'] == 'Outflow'].sum())),
+                total_aum_usd=('total_aum_usd', 'sum'),
+                total_inflows=('total_inflows_usd', 'sum'),
+                total_outflows=('total_outflows_usd', 'sum'),
             ).round(2).reset_index())
 corridor['net_flow'] = (corridor['total_inflows'] -
                         corridor['total_outflows']).round(2)
