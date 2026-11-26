@@ -1,4 +1,4 @@
-# Methodology - Meridian Business Intelligence
+# Methodology - Pacific Business Intelligence
 
 Complete documentation of the analytical approach,
 tool selection rationale, data spine architecture,
@@ -72,17 +72,17 @@ instantly with no setup required.
 The client entity schema is immutable at Guidebook v1.0.
 This means no field is added to the clients, portfolios,
 or transactions table without a version update to the
-Meridian Strategic Master Guidebook and a corresponding
+Pacific Strategic Master Guidebook and a corresponding
 update to this methodology document and the data dictionary.
 
 This constraint exists because two downstream repos draw
 from the same schema:
 
-Meridian-Monte-Carlo uses AUM distribution data,
+Pacific-Monte-Carlo uses AUM distribution data,
 portfolio allocation percentages, and FX exposure fields
 as inputs to the macro stress test model.
 
-Meridian-Ventures uses the co_investment_eligible_flag
+Pacific-Ventures uses the co_investment_eligible_flag
 and jurisdiction fields to drive co-investment allocation
 logic and deal sourcing prioritization.
 

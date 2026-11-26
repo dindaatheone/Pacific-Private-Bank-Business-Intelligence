@@ -1,4 +1,4 @@
--- Meridian Business Intelligence
+-- Pacific Business Intelligence
 -- Level 2: JOINs and Aggregations
 -- Objective: Combine the three tables to answer multi-entity
 -- business questions. AUM per client, RM productivity,

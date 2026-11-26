@@ -1,4 +1,4 @@
-# Client Tiers - Meridian Private Bank
+# Client Tiers - Pacific Private Bank
 
 ## Tier Definitions
 
@@ -28,14 +28,14 @@
 Boolean field in the client entity schema. Activates Islamic finance
 structuring across all mandates for eligible clients. Applies
 primarily to clients from Brunei and Indonesia. This flag is
-consistent across all three Meridian repos: BI, Monte Carlo,
+consistent across all three Pacific repos: BI, Monte Carlo,
 and Ventures. A client flagged here carries that flag into
 co-investment allocation and risk modeling.
 
 ### Co-Investment Eligibility Flag
 
 Boolean field in the client entity schema. Activated at VHNW
-and UHNW tiers. Triggers access to Meridian Ventures deal flow.
+and UHNW tiers. Triggers access to Pacific Ventures deal flow.
 Every venture exit for an eligible client converts into an AUM
 growth event for the wealth management side. This is the
 integration mechanism between the Ventures repo and this repo.

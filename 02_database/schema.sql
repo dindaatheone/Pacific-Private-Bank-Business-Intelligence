@@ -1,7 +1,7 @@
--- Meridian Business Intelligence
+-- Pacific Business Intelligence
 -- PostgreSQL Database Schema
 -- Version 1.0
--- Single source of truth for all three Meridian repos
+-- Single source of truth for all three Pacific repos
 
 -- ============================================================
 -- TABLE: clients

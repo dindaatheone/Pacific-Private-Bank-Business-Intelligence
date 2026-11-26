@@ -1,10 +1,10 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Credit Risk Scoring
 # DTI and DTC ratio calculation
 # Four-tier risk classification: A (Low), B (Moderate),
 # C (High), D (Critical)
 #
-# Input:  PostgreSQL meridian_bi database
+# Input:  PostgreSQL pacific_bi database
 # Output: outputs/risk_scores.csv
 #         outputs/risk_distribution.png
 
@@ -19,7 +19,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ── Database Connection ───────────────────────────────────────
 conn = psycopg2.connect(
-    dbname   = "meridian_bi",
+    dbname   = "pacific_bi",
     user     = "postgres",
     password = "",
     host     = "localhost",
@@ -118,7 +118,7 @@ axes[1].set_ylabel("Debt-to-Capital (DTC)")
 axes[1].legend(fontsize=9)
 
 plt.suptitle(
-    "Meridian Business Intelligence - Credit Risk Scoring",
+    "Pacific Business Intelligence - Credit Risk Scoring",
     fontsize = 14,
     y        = 1.02
 )

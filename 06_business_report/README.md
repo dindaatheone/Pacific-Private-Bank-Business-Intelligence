@@ -1,6 +1,6 @@
 # 06 - Business Report
 
-The analytical narrative of Meridian Business Intelligence.
+The analytical narrative of Pacific Business Intelligence.
 Translates every data finding into a strategic recommendation
 with a measurable KPI. This is the executive-facing layer
 of the repo - written for a private banking MD, a PE analyst,
@@ -46,10 +46,10 @@ chart gets translated into one of three things:
 
 The findings in this report inform two downstream repos:
 
-Meridian-Monte-Carlo uses the AUM distribution and
+Pacific-Monte-Carlo uses the AUM distribution and
 concentration risk findings as inputs to the macro
 stress test scenarios.
 
-Meridian-Ventures uses the CLV findings and corridor
+Pacific-Ventures uses the CLV findings and corridor
 AUM data to validate co-investment allocation logic
 and deal sourcing priorities by jurisdiction.

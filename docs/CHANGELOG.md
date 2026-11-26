@@ -1,4 +1,4 @@
-# Data Dictionary - Meridian Business Intelligence
+# Data Dictionary - Pacific Business Intelligence
 
 Complete field definitions for all three tables. This is the authoritative reference for the synthetic
 data universe. No field exists in the CSVs or the
@@ -26,7 +26,7 @@ All other tables reference this via client_id.
 | shariah_compliant_flag | BOOLEAN | TRUE, FALSE | Activates Islamic finance sleeve. Applies to eligible clients in Indonesia and Brunei. Consistent across all three repos. |
 | relationship_tenure_months | INT | 0 and above | Months since onboarding. Feeds CLV calculation and churn risk modeling. |
 | assigned_rm | VARCHAR(100) | RM_001 to RM_015 | Relationship manager responsible for client. Feeds RM productivity metrics. |
-| co_investment_eligible_flag | BOOLEAN | TRUE, FALSE | Activated for VHNW and UHNW tiers. Triggers access to Meridian Ventures deal flow. |
+| co_investment_eligible_flag | BOOLEAN | TRUE, FALSE | Activated for VHNW and UHNW tiers. Triggers access to Pacific Ventures deal flow. |
 | last_rebalancing_date | DATE | YYYY-MM-DD | Date of most recent portfolio rebalancing event. |
 | annual_income_usd | NUMERIC(18,2) | Greater than 0 | Gross annual income in USD. Used as denominator in DTI calculation. |
 | total_debt_usd | NUMERIC(18,2) | 0 and above | Total debt obligations in USD. Used in DTI and DTC calculations. |
@@ -44,7 +44,7 @@ In this synthetic universe each client holds one portfolio.
 |---|---|---|---|
 | portfolio_id | SERIAL | Auto-generated integer | Unique portfolio identifier. Primary key. Referenced in transactions. |
 | client_id | INT | Foreign key to clients | Links portfolio to client. One-to-one in this universe. |
-| portfolio_name | VARCHAR(100) | MPB-XXXXX format | Synthetic portfolio name. Format: MPB- followed by zero-padded client_id. |
+| portfolio_name | VARCHAR(100) | PPB-XXXXX format | Synthetic portfolio name. Format: PPB- followed by zero-padded client_id. |
 | inception_date | DATE | YYYY-MM-DD | Portfolio start date. Matches client onboarding_date in this universe. |
 | base_currency | VARCHAR(5) | USD | All portfolios denominated in USD for cross-corridor consistency. |
 | mandate_type | VARCHAR(20) | Discretionary, Advisory, Execution-Only | Portfolio-level mandate. Matches client product_mandate_type. |

@@ -1,9 +1,9 @@
-# Findings Summary - Meridian Business Intelligence
+# Findings Summary - Pacific Business Intelligence
 
 ## Overview
 
 This document states the analytical findings across all five
-layers of the Meridian BI project: SQL exploratory analysis,
+layers of the Pacific BI project: SQL exploratory analysis,
 SQL business metrics, Python statistical analysis, Python
 credit risk scoring, and Python AUM forecasting.
 

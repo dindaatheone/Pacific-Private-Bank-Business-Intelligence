@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Synthetic Data Generator
 # Generates clients, portfolios, and transactions CSVs
 # aligned with schema.sql constraints

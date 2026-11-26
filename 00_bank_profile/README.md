@@ -1,6 +1,6 @@
 # 00 - Bank Profile
 
-This section establishes Meridian's institutional identity
+This section establishes Pacific's institutional identity
 before any data is touched. Every downstream analytical
 decision, from schema design to metric selection to dashboard
 framing, is grounded in what is defined here.

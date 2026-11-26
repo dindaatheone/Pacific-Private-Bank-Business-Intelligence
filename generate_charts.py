@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Dashboard Chart Generator
 # Three-page dashboard: Executive Overview, Client Analytics,
 # Transaction Intelligence
@@ -62,14 +62,14 @@ monthly['month_dt'] = pd.to_datetime(monthly['month'].astype(str))
 monthly_sorted = monthly.sort_values('month_dt').reset_index(drop=True)
 monthly_sorted['rolling_3m'] = monthly_sorted['net_flow'].rolling(3, min_periods=1).mean()
 
-print("Meridian Business Intelligence - Dashboard Chart Generator")
+print("Pacific Business Intelligence - Dashboard Chart Generator")
 
 # PAGE 1 - EXECUTIVE OVERVIEW
 print("Generating Page 1: Executive Overview...")
 
 fig = plt.figure(figsize=(20, 14), facecolor=CREAM)
 fig.suptitle(
-    "MERIDIAN PRIVATE BANK  |  Executive Overview Dashboard",
+    "PACIFIC PRIVATE BANK  |  Executive Overview Dashboard",
     fontsize=16, fontweight='bold', color=NAVY, y=0.98
 )
 gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.45, wspace=0.35)
@@ -166,7 +166,7 @@ print("Generating Page 2: Client Analytics...")
 
 fig = plt.figure(figsize=(20, 14), facecolor=CREAM)
 fig.suptitle(
-    "MERIDIAN PRIVATE BANK  |  Client Analytics Dashboard",
+    "PACIFIC PRIVATE BANK  |  Client Analytics Dashboard",
     fontsize=16, fontweight='bold', color=NAVY, y=0.98
 )
 gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.45, wspace=0.35)
@@ -258,7 +258,7 @@ print("Generating Page 3: Transaction Intelligence...")
 
 fig = plt.figure(figsize=(20, 14), facecolor=CREAM)
 fig.suptitle(
-    "MERIDIAN PRIVATE BANK  |  Transaction Intelligence Dashboard",
+    "PACIFIC PRIVATE BANK  |  Transaction Intelligence Dashboard",
     fontsize=16, fontweight='bold', color=NAVY, y=0.98
 )
 gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.45, wspace=0.35)

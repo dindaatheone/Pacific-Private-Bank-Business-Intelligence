@@ -2,7 +2,7 @@
 
 ---
 
-Python analytical pipeline for Meridian Business Intelligence.
+Python analytical pipeline for Pacific Business Intelligence.
 All analysis is reproducible. Clone the repo, install requirements,
 run the scripts, get identical outputs.
 

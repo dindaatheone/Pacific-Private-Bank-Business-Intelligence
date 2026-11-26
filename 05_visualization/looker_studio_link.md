@@ -1,4 +1,4 @@
-# Looker Studio Dashboard - Meridian Business Intelligence
+# Looker Studio Dashboard - Pacific Business Intelligence
 
 ## Dashboard URL
 
@@ -20,7 +20,7 @@ dashboard loads immediately.
 
 ## Data Sources
 
-Each page connects to a named sheet in the Meridian BI
+Each page connects to a named sheet in the Pacific BI
 Google Sheets workbook. Sheet names match the SQL files
 they were generated from:
 

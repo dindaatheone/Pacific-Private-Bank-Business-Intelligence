@@ -1,4 +1,4 @@
--- Meridian Business Intelligence
+-- Pacific Business Intelligence
 -- Level 1: Exploratory Analysis
 -- Objective: Validate data quality and understand distributions
 -- before any business analysis is run.

@@ -1,6 +1,6 @@
 # 02 - Database
 
-PostgreSQL relational architecture for Meridian Business Intelligence.
+PostgreSQL relational architecture for Pacific Business Intelligence.
 Three tables. One spine. Every analytical layer in this repo draws
 from this schema.
 
@@ -48,7 +48,7 @@ allocation without any data transformation.
 
 **Private credit as a distinct asset class**
 Private credit is separated from alternatives to reflect
-Meridian's product architecture accurately. It carries
+Pacific's product architecture accurately. It carries
 different risk, liquidity, and fee characteristics.
 
 ---
@@ -56,15 +56,15 @@ different risk, liquidity, and fee characteristics.
 ## Setup
 
 ```bash
-psql -U postgres -c "CREATE DATABASE meridian_bi;"
-psql -U postgres -d meridian_bi -f 02_database/schema.sql
-psql -U postgres -d meridian_bi -f 02_database/seed.sql
+psql -U postgres -c "CREATE DATABASE pacific_bi;"
+psql -U postgres -d pacific_bi -f 02_database/schema.sql
+psql -U postgres -d pacific_bi -f 02_database/seed.sql
 ```
 
 Verify after seeding:
 
 ```bash
-psql -U postgres -d meridian_bi -c "
+psql -U postgres -d pacific_bi -c "
 SELECT 'clients' AS table_name, COUNT(*) FROM clients
 UNION ALL
 SELECT 'portfolios', COUNT(*) FROM portfolios

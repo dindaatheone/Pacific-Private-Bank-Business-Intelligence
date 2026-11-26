@@ -1,9 +1,9 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # AUM Forecasting Model
 # 24-month historical AUM trend from transaction data
 # Moving average projection with confidence interval bounds
 #
-# Input:  PostgreSQL meridian_bi database
+# Input:  PostgreSQL pacific_bi database
 # Output: outputs/aum_forecast.png
 #         outputs/forecast_summary.csv
 
@@ -19,7 +19,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ── Database Connection ───────────────────────────────────────
 conn = psycopg2.connect(
-    dbname   = "meridian_bi",
+    dbname   = "pacific_bi",
     user     = "postgres",
     password = "",
     host     = "localhost",
@@ -119,7 +119,7 @@ ax.axvline(
 )
 
 ax.set_title(
-    "Meridian Business Intelligence\nAUM Trend and 6-Month Projection (USD Millions)",
+    "Pacific Business Intelligence\nAUM Trend and 6-Month Projection (USD Millions)",
     fontsize  = 14,
     pad       = 15
 )

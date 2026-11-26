@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Synthetic Data Generator
 # Generates clients.csv, portfolios.csv, transactions.csv
 # from the immutable data spine schema - Guidebook v1.0
@@ -147,7 +147,7 @@ def generate_portfolios(clients_df):
         records.append({
             'portfolio_id':             client['client_id'],
             'client_id':                client['client_id'],
-            'portfolio_name':           f"MPB-{client['client_id']:05d}",
+            'portfolio_name':           f"PPB-{client['client_id']:05d}",
             'inception_date':           client['onboarding_date'],
             'base_currency':            'USD',
             'mandate_type':             client['product_mandate_type'],

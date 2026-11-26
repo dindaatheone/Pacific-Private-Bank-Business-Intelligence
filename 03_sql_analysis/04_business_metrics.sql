@@ -1,4 +1,4 @@
--- Meridian Business Intelligence
+-- Pacific Business Intelligence
 -- Level 4: Business Metrics
 -- Objective: The six core private banking KPIs.
 -- These are what a board monitors. Each query answers

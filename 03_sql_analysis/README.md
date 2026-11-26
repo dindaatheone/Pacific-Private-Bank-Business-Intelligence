@@ -36,10 +36,10 @@ Run in sequence. Later files depend on data quality
 confirmed by earlier files.
 
 ```bash
-psql -U postgres -d meridian_bi -f 03_sql_analysis/01_exploratory.sql
-psql -U postgres -d meridian_bi -f 03_sql_analysis/02_joins_and_aggregations.sql
-psql -U postgres -d meridian_bi -f 03_sql_analysis/03_cte_window_functions.sql
-psql -U postgres -d meridian_bi -f 03_sql_analysis/04_business_metrics.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/01_exploratory.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/02_joins_and_aggregations.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/03_cte_window_functions.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/04_business_metrics.sql
 ```
 
 ---

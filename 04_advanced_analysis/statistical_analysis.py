@@ -1,9 +1,9 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Statistical Analysis
 # Descriptive statistics, correlation matrix,
 # AUM distribution by tier and jurisdiction
 #
-# Input:  PostgreSQL meridian_bi database
+# Input:  PostgreSQL pacific_bi database
 # Output: outputs/statistical_summary.csv
 #         outputs/correlation_matrix.png
 #         outputs/aum_distribution.png
@@ -20,7 +20,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ── Database Connection ───────────────────────────────────────
 conn = psycopg2.connect(
-    dbname   = "meridian_bi",
+    dbname   = "pacific_bi",
     user     = "postgres",
     password = "",
     host     = "localhost",
@@ -74,7 +74,7 @@ sns.heatmap(
     ax        = ax
 )
 ax.set_title(
-    "Meridian BI - Correlation Matrix\nKey Client and Portfolio Variables",
+    "Pacific BI - Correlation Matrix\nKey Client and Portfolio Variables",
     fontsize  = 13,
     pad       = 15
 )
@@ -115,7 +115,7 @@ axes[1].set_ylabel("AUM (USD Millions)")
 axes[1].tick_params(axis='x', rotation=15)
 
 plt.suptitle(
-    "Meridian Business Intelligence - AUM Distribution Analysis",
+    "Pacific Business Intelligence - AUM Distribution Analysis",
     fontsize = 14,
     y        = 1.02
 )

@@ -1,4 +1,4 @@
--- Meridian Business Intelligence
+-- Pacific Business Intelligence
 -- Level 3: CTEs and Window Functions
 -- Objective: Advanced analytical patterns for ranking,
 -- trending, and period-over-period comparison.

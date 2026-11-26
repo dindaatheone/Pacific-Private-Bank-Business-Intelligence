@@ -1,4 +1,4 @@
-# Chart Notes - Meridian BI Dashboard
+# Chart Notes - Pacific BI Dashboard
 
 Per-chart documentation for every visual in the dashboard.
 For each chart: the source query, the fields or filters applied,

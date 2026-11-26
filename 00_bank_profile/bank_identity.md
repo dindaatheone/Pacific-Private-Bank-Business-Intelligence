@@ -1,12 +1,12 @@
-# Meridian Private Bank - Institutional Identity
+# Pacific Private Bank - Institutional Identity
 
 ## Founding Insight
 
 Private banking in Asia-Pacific has an intelligence problem. The gap between the relationship
 intelligence a private bank generates and the value it captures
-from that intelligence is Meridian's founding reason to exist.
+from that intelligence is Pacific's founding reason to exist.
 
-Scale incumbents optimize for the median UHNW client. Meridian
+Scale incumbents optimize for the median UHNW client. Pacific
 is built for the edge: the Greater China cross-border structure,
 the Brunei sovereign-adjacent succession, the Macau private wealth
 complexity, the Indonesian conglomerate requiring multi-jurisdictional
@@ -40,7 +40,7 @@ that destroys margin on non-standard mandates.
 
 ## Regulatory Context
 
-MAS governs all Meridian operations. Three concepts relevant
+MAS governs all Pacific operations. Three concepts relevant
 as contextual framing for this analytical project:
 
 **CKA - Customer Knowledge Assessment**
@@ -77,13 +77,13 @@ Optimizes for the median global UHNW client. Compliance and
 standardization burden creates friction for complex multi-jurisdictional
 profiles that fall outside the standardized product architecture.
 
-Meridian's strategic response is sequential commitment to the boutique
+Pacific's strategic response is sequential commitment to the boutique
 specialist position before either incumbent can retool to contest it.
 The commitment trigger is observable: when Singapore MAS-regulated
 private banking AUM concentration reaches the threshold where the top
 five institutions control more than 70% of booked assets, non-standard
 client profiles become economically unattractive for scaled institutions
-to serve at competitive margin. That is Meridian's entry signal.
+to serve at competitive margin. That is Pacific's entry signal.
 
 ## Ethical Framework
 

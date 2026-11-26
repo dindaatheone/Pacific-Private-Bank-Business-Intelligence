@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # Advanced Analysis Runner
 # Statistical analysis, credit risk scoring, AUM forecasting
 # Reads from CSV outputs - no database required
@@ -39,7 +39,7 @@ portfolios   = pd.read_csv("01_raw_data/portfolios.csv")
 transactions = pd.read_csv("01_raw_data/transactions.csv", parse_dates=['transaction_date'])
 monthly      = pd.read_csv("03_sql_analysis/outputs/03_cte_window_functions/monthly_flows.csv")
 
-print("Meridian Business Intelligence - Advanced Analysis Runner")
+print("Pacific Business Intelligence - Advanced Analysis Runner")
 
 # ══════════════════════════════════════════════════════════════
 # STATISTICAL ANALYSIS
@@ -67,7 +67,7 @@ sns.heatmap(
     cmap="Blues", linewidths=0.5, ax=ax
 )
 ax.set_title(
-    "Meridian BI - Correlation Matrix\nKey Client and Portfolio Variables",
+    "Pacific BI - Correlation Matrix\nKey Client and Portfolio Variables",
     fontsize=13, pad=15
 )
 plt.tight_layout()
@@ -92,7 +92,7 @@ axes[1].set_xlabel("Jurisdiction")
 axes[1].set_ylabel("AUM (USD Millions)")
 axes[1].tick_params(axis='x', rotation=15)
 
-plt.suptitle("Meridian Business Intelligence - AUM Distribution Analysis",
+plt.suptitle("Pacific Business Intelligence - AUM Distribution Analysis",
              fontsize=14, y=1.02)
 plt.tight_layout()
 plt.savefig(f"{OUTPUT_DIR}/aum_distribution.png", dpi=150)
@@ -166,7 +166,7 @@ axes[1].set_xlabel("Debt-to-Income (DTI)")
 axes[1].set_ylabel("Debt-to-Capital (DTC)")
 axes[1].legend(fontsize=9)
 
-plt.suptitle("Meridian Business Intelligence - Credit Risk Scoring",
+plt.suptitle("Pacific Business Intelligence - Credit Risk Scoring",
              fontsize=14, y=1.02)
 plt.tight_layout()
 plt.savefig(f"{OUTPUT_DIR}/risk_distribution.png", dpi=150)
@@ -222,7 +222,7 @@ ax.fill_between(forecast_dates,
                 alpha=0.15, color=NAVY, label='95% Confidence Interval')
 ax.axvline(x=last_date, color='gray', linestyle='--', alpha=0.6, label='Projection Start')
 
-ax.set_title("Meridian Business Intelligence\nAUM Trend and 6-Month Projection (USD Millions)",
+ax.set_title("Pacific Business Intelligence\nAUM Trend and 6-Month Projection (USD Millions)",
              fontsize=14, pad=15)
 ax.set_xlabel("Month", fontsize=11)
 ax.set_ylabel("Cumulative Net AUM (USD Millions)", fontsize=11)

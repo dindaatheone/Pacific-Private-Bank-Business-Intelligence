@@ -1,4 +1,4 @@
-# CHANGELOG - Meridian Business Intelligence
+# CHANGELOG - Pacific Business Intelligence
 
 All notable changes to this repository documented
 in reverse chronological order. Each entry records

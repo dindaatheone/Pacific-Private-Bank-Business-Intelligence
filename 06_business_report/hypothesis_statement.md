@@ -1,4 +1,4 @@
-# Hypothesis Statement - Meridian Business Intelligence
+# Hypothesis Statement - Pacific Business Intelligence
 
 ## Business Problem
 
@@ -12,7 +12,7 @@ until a major client departure creates a revenue shock, and
 CLV that is systematically underestimated because fee revenue
 is tracked but relationship depth is not.
 
-Meridian Business Intelligence is built to close that gap.
+Pacific Business Intelligence is built to close that gap.
 This report documents what the 24-month synthetic data
 universe reveals about the health of a private banking book
 when interrogated at institutional depth.
@@ -50,7 +50,7 @@ This matters because if the signal exists in the transaction
 data, it can be acted on. A client who stops making inflows
 is not yet churned. They are at risk. The intervention window
 is between first inflow cessation and formal exit. If that
-window is 180 days or longer, Meridian has time to act.
+window is 180 days or longer, Pacific has time to act.
 
 Confirmation means: implement a systematic churn signal
 monitoring query running weekly against the transactions

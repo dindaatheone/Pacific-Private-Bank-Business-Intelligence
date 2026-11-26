@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 
 **Singapore MAS Jurisdiction | Asia-Pacific | Boutique Private Banking**
 
@@ -6,7 +6,7 @@
 
 ## What This Is
 
-This repository is the analytical foundation of Meridian Private Bank,
+This repository is the analytical foundation of Pacific Private Bank,
 a Singapore-domiciled boutique private banking institution serving
 HNW and UHNW clients across five Asia-Pacific corridors: China,
 Singapore, Indonesia, Macau, and Brunei.
@@ -40,8 +40,8 @@ underestimated. This repo builds the infrastructure that closes that gap.
 
 ## The Institution
 
-**Name:** Meridian Private Bank
-**Legal Entity:** Meridian Capital Management Pte. Ltd.
+**Name:** Pacific Private Bank
+**Legal Entity:** Pacific Capital Management Pte. Ltd.
 **Jurisdiction:** Singapore - Monetary Authority of Singapore (MAS)
 **Posture:** Boutique Asia-Pacific specialist
 **Client Corridors:** China (40%), Singapore (25%), Indonesia (20%), Macau (10%), Brunei (5%)
@@ -51,25 +51,25 @@ underestimated. This repo builds the infrastructure that closes that gap.
 - VHNW: USD 5M to 30M investable assets
 - UHNW: USD 30M and above
 
-This repo is one of three that collectively constitute Meridian's
+This repo is one of three that collectively constitute Pacific's
 institutional infrastructure:
 
 | Repo | Role |
 |---|---|
-| Meridian-Business-Intelligence | Client intelligence layer - this repo |
-| Meridian-Monte-Carlo | Risk quantification layer |
-| Meridian-Ventures | Capital deployment layer |
+| Pacific-Business-Intelligence | Client intelligence layer - this repo |
+| Pacific-Monte-Carlo | Risk quantification layer |
+| Pacific-Ventures | Capital deployment layer |
 
 The client entity schema defined in this repo is the single source
 of truth across all three. No field is added downstream without a
-version update to the Meridian Strategic Master Guidebook.
+version update to the Pacific Strategic Master Guidebook.
 
 ---
 
 ## Repo Architecture
 
 ```
-Meridian-Business-Intelligence/
+Pacific-Business-Intelligence/
 |
 |-- README.md                              <- Master overview, stack, KPIs, setup
 |
@@ -173,13 +173,13 @@ Full definitions in `docs/data_dictionary.md`.
 python 04_advanced_analysis/data_generation.py
 
 # 2. Initialize database
-psql -U postgres -c "CREATE DATABASE meridian_bi;"
-psql -U postgres -d meridian_bi -f 02_database/schema.sql
-psql -U postgres -d meridian_bi -f 02_database/seed.sql
+psql -U postgres -c "CREATE DATABASE pacific_bi;"
+psql -U postgres -d pacific_bi -f 02_database/schema.sql
+psql -U postgres -d pacific_bi -f 02_database/seed.sql
 
 # 3. Run SQL analysis
-psql -U postgres -d meridian_bi -f 03_sql_analysis/01_exploratory.sql
-psql -U postgres -d meridian_bi -f 03_sql_analysis/04_business_metrics.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/01_exploratory.sql
+psql -U postgres -d pacific_bi -f 03_sql_analysis/04_business_metrics.sql
 
 # 4. Run Python models
 python 04_advanced_analysis/statistical_analysis.py
@@ -191,7 +191,7 @@ All outputs are reproducible. No manual steps. No external credentials.
 
 ---
 
-## Part of Meridian Private Bank
+## Part of Pacific Private Bank
 
 **Singapore MAS Jurisdiction | Asia-Pacific Focus | Version 1.0**
 

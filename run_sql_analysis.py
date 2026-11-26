@@ -1,4 +1,4 @@
-# Meridian Business Intelligence
+# Pacific Business Intelligence
 # SQL Analysis Runner
 # Replicates all four SQL analysis levels using pandas
 # No database required - runs directly against CSV data
@@ -19,7 +19,7 @@ import os
 from datetime import date
 
 # ── Load Data ─────────────────────────────────────────────────
-print("Meridian Business Intelligence - SQL Analysis Runner")
+print("Pacific Business Intelligence - SQL Analysis Runner")
 print()
 
 clients      = pd.read_csv("01_raw_data/clients.csv", parse_dates=[

@@ -1,6 +1,6 @@
 # 05 - Visualization
 
-Python-generated dashboard from the Meridian BI data pipeline.
+Python-generated dashboard from the Pacific BI data pipeline.
 Three pages. Each page answers a distinct business question a
 private bank leadership team would ask in a monthly review.
 
